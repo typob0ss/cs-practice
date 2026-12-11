@@ -2,7 +2,6 @@ import json
 
 
 def csv_to_records(text: str) -> list[dict]:
-    """Разбирает CSV с заголовком; все значения остаются строками."""
     data = []
     lines = text.splitlines()
     if not lines:
@@ -22,7 +21,6 @@ def csv_to_records(text: str) -> list[dict]:
 
 
 def _parse_value(value: str):
-    """Преобразует значение настройки в число, bool или строку."""
     if value.lower() in ("true", "yes"):
         return True
     if value.lower() in ("false", "no"):
@@ -33,18 +31,15 @@ def _parse_value(value: str):
         return int(value)
     except ValueError:
         try:
-            # Число с запятой не преобразуем: оно остаётся строкой.
             return float(value)
         except ValueError:
             return value
 
 
 def parse_settings(lines: list[str]) -> dict:
-    """Разбирает учебный YAML без вложенности и без модуля yaml."""
     records = {}
     list_key = None
     for line in lines:
-        # Убираем комментарий и пробелы; пустые строки пропускаем.
         line = line.split("#", 1)[0].strip()
         if not line:
             continue
@@ -71,14 +66,11 @@ def merge_by_key(rows: list[dict], extra: dict, key: str = "id") -> list[dict]:
     """Дополняет записи из справочника, сохраняя приоритет самой записи."""
     data = []
     for row in rows:
-        # Если совпадения нет, берём пустой словарь.
         combined = extra.get(row[key], {}).copy()
-        # Поля исходной записи добавляем последними: они важнее справочника.
         combined.update(row)
         data.append(combined)
     return data
 
 
 def records_to_json(records: list[dict]) -> str:
-    """Возвращает читаемый JSON с кириллицей и отсортированными ключами."""
     return json.dumps(records, ensure_ascii=False, indent=2, sort_keys=True)
