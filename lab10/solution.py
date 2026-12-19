@@ -1,41 +1,68 @@
 import numpy as np
 
 
-def make_table(rows, columns):
+def make_table(rows: int, columns: int) -> list[list[int]]:
     arr = np.arange(rows * columns)
-    matrix = arr.reshape(rows, columns)
-    return matrix
+    return arr.reshape(rows, columns).tolist()
 
 
-# print(make_table(2, 3))
+def rectangle(
+    matrix: list[list[float]],
+    row_start: int,
+    row_stop: int,
+    column_start: int,
+    column_stop: int,
+) -> list[list[float]]:
+    arr = np.asarray(matrix, dtype=float)
+    return arr[row_start:row_stop, column_start:column_stop].tolist()
 
 
-def rectangle(matrix, row_start, row_stop, column_start, column_stop) -> np.ndarray:
-    matrix_new = matrix[row_start:row_stop, column_start:column_stop]
-    return matrix_new
+def replace_rectangle(
+    matrix: list[list[float]],
+    row_start: int,
+    row_stop: int,
+    column_start: int,
+    column_stop: int,
+    value: float,
+) -> list[list[float]]:
+    arr = np.asarray(matrix, dtype=float).copy()
+    arr[row_start:row_stop, column_start:column_stop] = value
+    return arr.tolist()
 
 
-table = make_table(4, 5)
-result = rectangle(table, 1, 3, 2, 4)
-# print(result)
+def matrix_vector_product(
+    matrix: list[list[float]], vector: list[float]
+) -> list[float]:
+    arr = np.asarray(matrix, dtype=float)
+    vec = np.asarray(vector, dtype=float)
+    return (arr @ vec).tolist()
 
 
-def replace_rectangle(matrix, row_start, row_stop, column_start, column_stop, value):
-    matrix3 = matrix.copy()
-    matrix3[row_start:row_stop, column_start:column_stop] = value
-    return matrix3
+def matrix_multiply(
+    left: list[list[float]], right: list[list[float]]
+) -> list[list[float]]:
+    left_arr = np.asarray(left, dtype=float)
+    right_arr = np.asarray(right, dtype=float)
+    return (left_arr @ right_arr).tolist()
 
 
-table = make_table(4, 5)
-result = replace_rectangle(table, 1, 3, 2, 4, 99)
-# print(result)
+def transpose_matrix(matrix: list[list[float]]) -> list[list[float]]:
+    arr = np.asarray(matrix, dtype=float)
+    return arr.T.tolist()
 
 
-def matrix_vector_product(matrix, vector):
-    product = matrix @ vector
-    return product
+def solve_system(matrix: list[list[float]], vector: list[float]) -> list[float]:
+    arr = np.asarray(matrix, dtype=float)
+    vec = np.asarray(vector, dtype=float)
+    return np.linalg.solve(arr, vec).round(6).tolist()
 
 
-m = make_table(2, 3)
-v = np.array([1, 10, 100])
-print(matrix_vector_product(m, v))
+def tensor_channel_mean(tensor: list) -> list:
+    arr = np.asarray(tensor, dtype=float)
+    return arr.mean(axis=-1).tolist()
+
+
+def point_distance(first: list[float], second: list[float]) -> float:
+    first_arr = np.asarray(first, dtype=float)
+    second_arr = np.asarray(second, dtype=float)
+    return round(float(np.linalg.norm(first_arr - second_arr)), 6)
