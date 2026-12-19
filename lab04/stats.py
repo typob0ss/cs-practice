@@ -12,7 +12,7 @@ def parse_record(line: str) -> dict:
         raise ValueError(f"Город и дата не могут быть пустыми: {line!r}")
 
     try:
-        temp = float(temp_str)
+        temp = float(temp_str.replace(",", "."))
     except ValueError as err:
         raise ValueError(f"Некорректная температура {temp_str!r}: {line!r}") from err
 
@@ -56,6 +56,18 @@ def warmest_city(records: list[dict]) -> str:
     if not records:
         raise ValueError("Список записей пуст")
 
-    averages = average_by_city(records)
-    best_city, _ = min(averages.items(), key=lambda item: (-item[1], item[0]))
+    totals = {}
+    counts = {}
+    for rec in records:
+        city = rec["city"]
+        totals[city] = totals.get(city, 0.0) + rec["temperature"]
+        counts[city] = counts.get(city, 0) + 1
+
+    best_city = ""
+    best_average = float("-inf")
+    for city in totals:
+        average = totals[city] / counts[city]
+        if average > best_average or (average == best_average and city < best_city):
+            best_city = city
+            best_average = average
     return best_city
