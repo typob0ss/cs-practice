@@ -7,9 +7,8 @@ def csv_to_records(text: str) -> list[dict]:
     if not lines:
         return data
 
-    head, *lines = lines
-    head = head.split(",")
-    for line in lines:
+    head = lines[0].split(",")
+    for line in lines[1:]:
         if not line.strip():
             continue
         line = line.split(",")

@@ -43,8 +43,22 @@ def top_errors(lines: list[str], n: int) -> list[list]:
             message = event["message"]
             counts[message] = counts.get(message, 0) + 1
 
-    ordered = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
-    return [[message, count] for message, count in ordered[:n]]
+    ordered = []
+    while counts:
+        best_message = ""
+        best_count = 0
+        for message in counts:
+            count = counts[message]
+            if count > best_count:
+                best_message = message
+                best_count = count
+            elif count == best_count and message < best_message:
+                best_message = message
+
+        ordered.append([best_message, best_count])
+        del counts[best_message]
+
+    return ordered[:n]
 
 
 def format_report(counts: dict, errors: list[list]) -> str:

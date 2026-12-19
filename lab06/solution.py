@@ -1,10 +1,13 @@
 def count_by_extension(paths: list[str]) -> dict[str, int]:
     extensions = {}
     for path in paths:
-        name = path.split("/")[-1]  # only the file name, not the folders
+        name = path.split("/")[-1]
         dot = name.rfind(".")
-        # a leading dot (".gitignore") marks a hidden file, not an extension
-        extension = name[dot + 1:].lower() if dot > 0 else ""
+        # Начальная точка в .gitignore не обозначает расширение.
+        if dot > 0:
+            extension = name[dot + 1:].lower()
+        else:
+            extension = ""
         extensions[extension] = extensions.get(extension, 0) + 1
     return extensions
 
@@ -12,8 +15,16 @@ def count_by_extension(paths: list[str]) -> dict[str, int]:
 def deepest_path(paths: list[str]) -> str:
     if not paths:
         return ""
-    # more "/" wins; on a tie the alphabetically smaller path wins
-    return min(paths, key=lambda path: (-path.count("/"), path))
+    best_path = paths[0]
+    best_depth = best_path.count("/")
+    for path in paths:
+        depth = path.count("/")
+        if depth > best_depth:
+            best_path = path
+            best_depth = depth
+        elif depth == best_depth and path < best_path:
+            best_path = path
+    return best_path
 
 
 def human_size(n_bytes: int) -> str:

@@ -4,9 +4,13 @@ from stats import average_by_city, read_valid, warmest_city
 
 lines = sys.stdin.read().splitlines()
 
-non_empty_lines = [line for line in lines if line.strip()]
+non_empty_count = 0
+for line in lines:
+    if line.strip():
+        non_empty_count += 1
+
 valid_records = read_valid(lines)
-skipped_count = len(non_empty_lines) - len(valid_records)
+skipped_count = non_empty_count - len(valid_records)
 
 print(len(valid_records))
 print(skipped_count)
